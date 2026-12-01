@@ -150,16 +150,21 @@ default Loom version.
   -PintegrationNationsJar=/path/to/nations.jar
 ```
 
-## Static dungeons (operators)
+## Recovering rewards from older worlds
 
-`/regnum dungeon generate <mine|catacombs|bastion>` searches nearby; append `here` for the current chunk origin, or `force` to bypass terrain/spacing preferences. Explicit `<x> <z> [force]`, `preview` and `validate` remain available. Force and preview use clickable **CONFIRM / CANCEL** buttons or `/regnum dungeon confirm` and `/regnum dungeon cancel`, bound to the operator and target for 60 seconds. Buttons carry a six-character nonce so an old button cannot confirm a newer action. Claims, overlap, recognizable construction and intersecting structures remain protected. Ordinary stone/dirt blocks have no player-origin metadata, so inspect force previews before confirming.
+The core build keeps regional ores, crops, fauna, fishing, Terra support and the
+World API. Existing dungeon buildings remain in place. The archived dungeon
+generator, encounters, regeneration, administration and exchange recipes are
+removed from the active build. Old trophies and materials retain their registry IDs.
 
-`list` shows short IDs with autocomplete for `info <id>`, `tp <id>`, `reset <id>`, `recover <id>` and `remove <id>`. Removal keeps physical blocks because no original snapshot exists; it removes territory/Atlas state and encounter ownership, and preserves earned pending rewards until delivered. Creative operators can edit dungeon blocks directly. Existing layouts are retained until explicitly recovered; new dungeons use the themed v3 geometry. Recovery upgrades an existing layout after confirmation. An administrative reset starts a fresh encounter cycle immediately; automatic recovery waits for the configured boss cooldown.
+Players can list previously earned claims using `/regnum rewards` and collect a
+claim using `/regnum rewards claim <id>`. Existing frozen loot and receipt IDs
+are reused. Coin claims require Economy and use its transaction journal.
+Uncertain standalone deliveries remain held for operator reconciliation.
+Preserve the world directory, including `data/regnum_dungeons.dat` and
+`regnum-reward-deliveries/`, along with the old configuration. The original
+system is available at the annotated tag `archive/static-dungeons`.
 
-Clear encounter rooms and the central elite to awaken the boss. Cleared rooms stay cleared until the dungeon cycle resets; inactive owned mobs are cleaned up. Natural hostiles are suppressed only inside registered regions. Seven registered dungeon materials/trophies have original icons, tier loot tables, crafting exchanges and tooltip recipes, without requiring Professions. Config includes encounter cap, inactive cleanup, room unlock count and bounded placement settings. New configurations allow 24 blocks of elevation variation; existing configured limits are retained. Placement anchors below both entrances, while force bypasses slope, substrate, water and spacing preferences and keeps claims, construction, overlap, build limits and the vertical write budget as hard restrictions.
-
-V3 adds supported mine corridors and a haulage siding, crypt arches and a sunken reliquary, and bastion wall walks, ladders, a ruined gallery and courtyard cover. Eight layout seeds per theme are checked for routes to all nine encounter anchors. Forced high entrances have continuous escape ladders, and their full vertical extent persists in protection and Atlas bounds. Encounter spawning checks solid footing and entity clearance; closer triggers pace room activation. Each elite room has one champion with guards. Champions and bosses warn with a fixed particle ring two seconds before their area strike.
-
-`resourceCounts` controls tier materials (boss base amounts; one eighth per room), and `rareChancePercent` controls room crystal drops. Bosses also grant trophies, crystals and tier loot. Configurable reward amounts are snapshotted when earned so pending deliveries cannot reroll after config changes. Economy deliveries retain its authentication, inventory and journal validation and receipt deduplication. Without Economy, rewards are items only and use an at-most-once fallback; a crash between consuming eligibility and saving the inventory can lose that delivery.
-
-Default searches inspect at most 16 candidates and 96 explicit chunk requests, one per tick; vanilla generation can request neighbors internally.
+For balance testing, measure access to staple crops, iron, livestock and ordinary
+fish near spawn after accounting for Terra biome placement. Test low-yield
+access to staples before changing regional bonuses for specialist output.
