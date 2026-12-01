@@ -7,7 +7,7 @@ import java.util.Random;
 final class DungeonRewardRules {
     static void prepare(CompoundTag claim, DungeonData.Dungeon dungeon, DungeonConfig config) {
         if(claim.contains("RewardVersion"))return;
-        int power=Math.clamp(claim.getInt("Power"),1,5),tier=dungeon.tier();
+        int power=Math.clamp(claim.getInt("Power"),1,5),tier=Math.clamp(config.tiers.getOrDefault(dungeon.type,dungeon.tier()),1,3);
         boolean room=claim.contains("Room");
         long seed=dungeon.id.getLeastSignificantBits()^claim.getLong("Cycle")^claim.getUUID("Player").getMostSignificantBits()
                 ^(room?claim.getInt("Room")*0x9e3779b97f4a7c15L:0);

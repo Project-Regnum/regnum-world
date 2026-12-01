@@ -20,12 +20,7 @@
 		"RegistryDataLoaderMixin",
 		"CropBlockInvoker",
 		"BambooStalkBlockInvoker",
-		"StemBlockAccessor",
-		"DungeonLevelMixin",
-		"DungeonPlayerMixin",
-		"DungeonExplosionMixin",
-		"DungeonPistonMixin",
-		"DungeonAdminEditMixin"
+		"StemBlockAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -35,7 +35,7 @@ public final class DungeonConfig {
             c.bossCooldownSeconds = Math.max(60,c.bossCooldownSeconds); c.escalationSeconds = Math.max(60,c.escalationSeconds);
             c.difficultyMultiplier = Math.clamp(c.difficultyMultiplier,0.1,10);
             for (int i=0;i<3;i++) { c.coins[i]=Math.clamp(c.coins[i],0,1_000_000); c.resourceCounts[i]=Math.clamp(c.resourceCounts[i],1,64); }
-            Files.writeString(path,gson.toJson(c)); return c;
+            return c;
         } catch (Exception e) { throw new IllegalStateException("Cannot load dungeon configuration: " + path,e); }
     }
 }

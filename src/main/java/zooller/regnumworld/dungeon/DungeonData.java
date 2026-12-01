@@ -44,8 +44,8 @@ public final class DungeonData extends SavedData {
             this.type=type; this.dimension=dimension; this.x=x;this.y=y;this.z=z;this.frontY=y;this.backY=y;this.minimumY=y-8;this.maximumY=y+16;
             escalationAt=System.currentTimeMillis();
         }
-        public int tier() { return Dungeons.config==null?DungeonTypes.get(type).tier():Math.clamp(Dungeons.config.tiers.getOrDefault(type,DungeonTypes.get(type).tier()),1,3); }
-        public int partySize() {return Dungeons.config==null?DungeonTypes.get(type).partySize():Math.clamp(Dungeons.config.partySizes.getOrDefault(type,DungeonTypes.get(type).partySize()),1,20);}
+        public int tier() { return DungeonTypes.get(type).tier(); }
+        public int partySize() { return DungeonTypes.get(type).partySize(); }
         public String name() {return DungeonTypes.get(type).name();}
         public String state() { return bossDefeated ? "Recovering" : mobs.isEmpty() ? "Ready" : "Contested"; }
         public String power() { return new String[]{"Dormant","Stirring","Dangerous","Awakened","Critical"}[level-1]; }
