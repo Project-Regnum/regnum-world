@@ -104,7 +104,7 @@ Rather than relying on re-entrant recursive ticks (which cause race conditions a
 
 ## 🎮 In-Game Commands
 
-* `/regnum info` (or `/rw info`): Displays an interactive breakdown of the player's current region, including:
+* `/regnum world info` (or `/rw info`): Displays an interactive breakdown of the player's current region, including:
   - Localized biome name and identifier;
   - Underground / cave blocking status;
   - Base crop growth & regional specialty crop bonuses;
@@ -113,7 +113,7 @@ Rather than relying on re-entrant recursive ticks (which cause race conditions a
   - Animal & monster spawn modifiers;
   - Livestock maturation rate;
   - Fishing speed.
-* `/regnum reload` (or `/rw reload`): Reloads `config/regnum_world.json` on the server dynamically without needing a server restart (requires OP level 2).
+* `/regnum world reload` (or `/rw reload`): Reloads `config/regnum_world.json` on the server dynamically without needing a server restart (requires OP level 2).
 
 ---
 
@@ -150,20 +150,16 @@ default Loom version.
   -PintegrationNationsJar=/path/to/nations.jar
 ```
 
-## Recovering rewards from older worlds
+## Upgrading from earlier alpha builds
 
-The core build keeps regional ores, crops, fauna, fishing, Terra support and the
-World API. Existing dungeon buildings remain in place. The archived dungeon
-generator, encounters, regeneration, administration and exchange recipes are
-removed from the active build. Old trophies and materials retain their registry IDs.
+The final alpha keeps regional ores, crops, fauna, fishing, Terra support and
+the World API. Use `/regnum world info` and `/regnum world reload`.
 
-Players can list previously earned claims using `/regnum rewards` and collect a
-claim using `/regnum rewards claim <id>`. Existing frozen loot and receipt IDs
-are reused. Coin claims require Economy and use its transaction journal.
-Uncertain standalone deliveries remain held for operator reconciliation.
-Preserve the world directory, including `data/regnum_dungeons.dat` and
-`regnum-reward-deliveries/`, along with the old configuration. The original
-system is available at the annotated tag `archive/static-dungeons`.
+Static dungeon generation, encounters, item registrations and the legacy
+reward mailbox were retired. Existing dungeon buildings remain in old worlds.
+Back up the world and configs before upgrading, including any old
+`data/regnum_dungeons.dat` and `regnum-reward-deliveries/` data. The archived
+implementation remains available under `archive/static-dungeons`.
 
 For balance testing, measure access to staple crops, iron, livestock and ordinary
 fish near spawn after accounting for Terra biome placement. Test low-yield
