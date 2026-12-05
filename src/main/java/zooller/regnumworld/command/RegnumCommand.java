@@ -23,11 +23,12 @@ public class RegnumCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("regnum")
-                        .then(Commands.literal("reload")
-                                .requires(source -> source.hasPermission(2))
-                                .executes(RegnumCommand::executeReload))
-                        .then(Commands.literal("info")
-                                .executes(RegnumCommand::executeInfo))
+                        .then(Commands.literal("world")
+                                .then(Commands.literal("reload")
+                                        .requires(source -> source.hasPermission(2))
+                                        .executes(RegnumCommand::executeReload))
+                                .then(Commands.literal("info")
+                                        .executes(RegnumCommand::executeInfo)))
         );
 
         // Alias /rw

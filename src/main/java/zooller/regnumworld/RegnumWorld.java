@@ -18,7 +18,6 @@ public class RegnumWorld implements ModInitializer {
 
         // Load or create configuration
         RegnumConfig.load();
-        zooller.regnumworld.dungeon.DungeonMailbox.initialize();
 
         // Register commands
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
