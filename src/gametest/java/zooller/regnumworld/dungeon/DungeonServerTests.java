@@ -8,9 +8,18 @@ import net.minecraft.server.level.ServerPlayer;
 public final class DungeonServerTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void oldWorldKeepsRecoveryWithoutGenerationCommands(GameTestHelper helper) {
-        var root = helper.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("regnum");
-        helper.assertTrue(root.getChild("dungeon") == null && root.getChild("rewards") != null,
+        var dispatcher = helper.getLevel().getServer().getCommands().getDispatcher();
+        var root = dispatcher.getRoot().getChild("regnum");
+        helper.assertTrue(root != null && root.getChild("dungeon") == null && root.getChild("rewards") != null,
             "Old reward recovery is available without dungeon administration");
+        helper.assertTrue(root.getChild("reload") == null && root.getChild("info") == null,
+            "Regnum World must not collide with Nations on /regnum reload or /regnum info");
+        var worldNode = root.getChild("world");
+        helper.assertTrue(worldNode != null && worldNode.getChild("reload") != null && worldNode.getChild("info") != null,
+            "Regnum World exposes /regnum world reload and /regnum world info");
+        var rw = dispatcher.getRoot().getChild("rw");
+        helper.assertTrue(rw != null && rw.getChild("reload") != null && rw.getChild("info") != null,
+            "Regnum World preserves /rw reload and /rw info aliases");
         var id = zooller.regnumworld.RegnumWorld.id("forgotten_iron");
         helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id),
             "Existing dungeon inventory IDs still resolve");
